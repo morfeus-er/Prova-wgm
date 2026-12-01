@@ -8,9 +8,10 @@ serve unicamente a rendere disponibile la versione di prova.
 Nessuna garanzia: il software è fornito “così com’è”, senza garanzie di alcun
 tipo, espresse o implicite. L’autore non risponde di danni derivanti dal suo uso.
 
-Componenti di terzi caricati dal programma, ciascuno con la propria licenza:
-SheetJS Community Edition (Apache License 2.0); caratteri IBM Plex (SIL Open Font
-License 1.1).
+Componenti di terzi incorporati nel programma, ciascuno con la propria licenza
+(testi completi nella cartella licenses/ e in un commento all’inizio di index.html):
+SheetJS Community Edition 0.20.3 (Apache License 2.0); caratteri IBM Plex Sans e
+IBM Plex Mono (SIL Open Font License 1.1).
 
 -------------------------------------------------------------------------------
 
@@ -24,6 +25,7 @@ version available.
 No warranty: the software is provided “as is”, without warranty of any kind,
 express or implied. The author is not liable for any damage arising from its use.
 
-Third-party components loaded by the program, each under its own licence:
-SheetJS Community Edition (Apache License 2.0); IBM Plex fonts (SIL Open Font
-License 1.1).
+Third-party components embedded in the program, each under its own licence
+(full texts in the licenses/ folder and in a comment at the top of index.html):
+SheetJS Community Edition 0.20.3 (Apache License 2.0); IBM Plex Sans and
+IBM Plex Mono fonts (SIL Open Font License 1.1).
