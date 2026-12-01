@@ -1061,8 +1061,8 @@ body.dragging-bar,body.dragging-bar *{cursor:grabbing!important;user-select:none
 
       <h3 id="g-tasti">Tasti utili</h3>
       <ul>
-        <li><kbd>Invio</kbd> in un campo: conferma e passa allo stesso campo della riga sotto.</li>
-        <li><kbd>Maiusc</kbd>+<kbd>Invio</kbd> nella descrizione: va a capo.</li>
+        <li><kbd>Invio</kbd> in un campo: conferma e passa al campo successivo, come <kbd>Tab</kbd>, con il contenuto già selezionato (scrivendo lo sostituisci). Dall’ultimo campo di una riga passa alla riga sotto.</li>
+        <li><kbd>Maiusc</kbd>+<kbd>Invio</kbd>: nei campi di testo (Descrizione, Impianto, Servizio, Note) va a capo; negli altri torna al campo precedente.</li>
         <li><kbd>Tab</kbd>: campo successivo.</li>
         <li><kbd>Maiusc</kbd>+clic su una casella: seleziona un intervallo.</li>
         <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> annulla, <kbd>Ctrl</kbd>+<kbd>Y</kbd> (o <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>Z</kbd>) ripete.</li>
@@ -1267,8 +1267,8 @@ body.dragging-bar,body.dragging-bar *{cursor:grabbing!important;user-select:none
 
       <h3 id="e-tasti">Useful keys</h3>
       <ul>
-        <li><kbd>Enter</kbd> in a field: confirms and moves to the same field of the row below.</li>
-        <li><kbd>Shift</kbd>+<kbd>Enter</kbd> in the description: new line.</li>
+        <li><kbd>Enter</kbd> in a field: confirms and moves to the next field, like <kbd>Tab</kbd>, with its content already selected (typing replaces it). From the last field of a row it moves to the row below.</li>
+        <li><kbd>Shift</kbd>+<kbd>Enter</kbd>: in text fields (Description, Plant, Service, Notes) it starts a new line; in the other fields it goes back to the previous field.</li>
         <li><kbd>Tab</kbd>: next field.</li>
         <li><kbd>Shift</kbd>+click on a check box: selects a range.</li>
         <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Ctrl</kbd>+<kbd>Y</kbd> (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>) redoes.</li>
@@ -2868,12 +2868,17 @@ rowsEl.addEventListener('input', e => {
   autosize(e.target);
   if (e.target.offsetHeight !== before) layoutGantt();
 });
+/* Invio come Tab (3.4): registra il valore e passa al campo successivo, con il contenuto selezionato.
+   Maiusc+Invio: nei testi va a capo, negli altri campi torna al campo precedente. Dall'ultimo campo si esce. */
 rowsEl.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || !e.target.dataset.f || e.shiftKey) return;
+  if (e.key !== 'Enter' || !e.target.dataset.f || e.isComposing) return;
+  if (e.shiftKey && e.target.tagName === 'TEXTAREA') return;
   e.preventDefault();
-  const same = [...rowsEl.querySelectorAll(`[data-f="${e.target.dataset.f}"]`)];
-  const nx = same[same.indexOf(e.target) + 1];
-  nx ? nx.focus() : e.target.blur();
+  const fields = [...rowsEl.querySelectorAll('input[data-f], textarea[data-f]')]
+    .filter(x => x.type !== 'checkbox' && x.type !== 'color' && !x.disabled && !x.readOnly && x.offsetParent);
+  const nx = fields[fields.indexOf(e.target) + (e.shiftKey ? -1 : 1)];
+  if (nx){ nx.focus(); try { nx.select(); } catch(_){} }   // l'uscita dal campo registra il valore, come con Tab
+  else e.target.blur();
 });
 rowsEl.addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
