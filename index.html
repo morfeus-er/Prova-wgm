@@ -3225,6 +3225,7 @@ function dragStart(e){
 gBody.addEventListener('pointerdown', dragStart);
 gHead.addEventListener('pointerdown', e => { if (e.target.closest('#gh2.grab')) dragStart(e); });
 function dragMove(e){
+  if (drag && e.pointerType === 'mouse' && !e.buttons){ dragEnd(); return; }   // pulsante già rilasciato altrove (anche fuori dalla finestra): niente barre che si muovono da sole
   if (!drag){
     if (!e.buttons){ const d = dragInfo(e); gBody.style.cursor = d ? (d.kind.endsWith('res') ? 'ew-resize' : 'grab') : ''; }
     return;
@@ -3249,6 +3250,10 @@ const dragEnd = () => {
   if (d.du) commit(); else render();
 };
 gBody.addEventListener('pointerup', dragEnd);
+/* il rilascio vale ovunque: premendo su una barra e rilasciando fuori dal diagramma il trascinamento si chiude */
+window.addEventListener('pointerup', dragEnd);
+window.addEventListener('pointercancel', dragEnd);
+window.addEventListener('blur', () => { if (drag) dragEnd(); });
 gHead.addEventListener('pointerup', dragEnd);
 gHead.addEventListener('pointercancel', dragEnd);
 gBody.addEventListener('pointercancel', dragEnd);
