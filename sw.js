@@ -1,8 +1,8 @@
-/* Winter Gantt Manager 3.6 – service worker: funzionamento offline.
+/* Winter Gantt Manager 3.7 – service worker: funzionamento offline.
    Dalla 3.4 il programma contiene già caratteri e libreria Excel: non scarica nulla da altri siti.
    index.html si prende prima dalla rete (così si aggiorna da solo); senza rete si usa la copia conservata.
    A ogni nuova consegna (anche a parità di versione) cambiare CACHE: le copie vecchie vengono eliminate. */
-const CACHE = 'wgm-3.6';   // cambia a ogni consegna (anche a parità di versione)
+const CACHE = 'wgm-3.7';   // cambia a ogni consegna (anche a parità di versione)
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png',
                './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/favicon-32.png',
                './icons/file-wgm-48.png', './icons/file-wgm-256.png'];
